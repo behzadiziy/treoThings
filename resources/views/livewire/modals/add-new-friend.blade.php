@@ -1,44 +1,30 @@
-<x-modal-wrapper title="Add a new friend">
-
-    <form wire:submit='sendRequest' class="space-y-3">
-
+<x-modal-wrapper :title="__('Add a New Friend')">
+    <form wire:submit="sendRequest" class="space-y-4">
         @if (session('error'))
-            <div class="flex items-center p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
-                <!-- Heroicon for the alert icon (exclamation-circle) -->
-                <svg class="w-5 h-5 mr-2 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 8v4m0 4h.01M21 12.41c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8z" />
-                </svg>
-                <!-- Alert message content -->
+            <div class="flex items-center p-3 text-sm text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 rounded-lg" role="alert">
                 {{ session('error') }}
             </div>
         @endif
 
         @if (session('warning'))
-            <div class="flex items-center p-4 mb-4 text-sm text-yellow-700 bg-yellow-100 rounded-lg" role="alert">
-                <!-- Heroicon for the alert icon (exclamation-circle) -->
-                <svg class="w-5 h-5 mr-2 text-yellow-700" xmlns="http://www.w3.org/2000/svg" fill="none"
-                    viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 8v4m0 4h.01M21 12.41c0 4.418-3.582 8-8 8s-8-3.582-8-8 3.582-8 8-8 8 3.582 8 8z" />
-                </svg>
-                <!-- Alert message content -->
+            <div class="flex items-center p-3 text-sm text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 rounded-lg" role="alert">
                 {{ session('warning') }}
             </div>
         @endif
 
         <div>
-            <x-input-label for="email" value="User Email" class="sr-only" />
-            <x-text-input id="email" placeholder="Enter the user email" class="w-full" autofocus
+            <x-input-label for="friend-email" :value="__('User Email')" />
+            <x-text-input id="friend-email" type="email" placeholder="colleague@example.com" class="w-full mt-1" autofocus
                 wire:model="addNewFriendForm.email" />
             <x-input-error :messages="$errors->get('addNewFriendForm.email')" class="mt-1" />
         </div>
 
-        <x-primary-button wire:loading.attr="disabled">
-            <span wire:loading.remove >Find And Send Request</span>
-            <span wire:loading>Finding ... </span>
-        </x-primary-button>
+        <div class="flex justify-end gap-2">
+            <x-secondary-button wire:click="$dispatch('closeModal')">{{ __('Cancel') }}</x-secondary-button>
+            <x-primary-button wire:loading.attr="disabled">
+                <span wire:loading.remove>{{ __('Send Request') }}</span>
+                <span wire:loading>{{ __('Sending...') }}</span>
+            </x-primary-button>
+        </div>
     </form>
-
 </x-modal-wrapper>

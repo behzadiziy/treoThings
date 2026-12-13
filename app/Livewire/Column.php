@@ -16,8 +16,6 @@ class Column extends Component
 
     public UpdateColumn $updateColumnForm;
 
-    public $cards;
-
     protected $listeners = [
         'column-{column.id}-archived' => '$refresh',
         'column-{column.id}-updated' => '$refresh',
@@ -26,7 +24,6 @@ class Column extends Component
     public function mount()
     {
         $this->updateColumnForm->fill($this->column->only('title'));
-        $this->cards = $this->column->cards()->ordered()->notArchive()->get();
     }
 
     public function archiveColumn()
@@ -69,7 +66,7 @@ class Column extends Component
     public function render()
     {
         return view('livewire.column', [
-            'cards' => $this->cards,
+            'cards' => $this->column->cards()->ordered()->notArchive()->get(),
         ]);
     }
 }

@@ -2,6 +2,7 @@
 
     <div class="flex items-center justify-between">
         <div x-data="{ editing: false }" x-on:click.outside="editing = false"
+            x-on:update-column.window="editing = false"
             class="h-8 w-full flex items-center px-4 pr-0 min-w-0">
             <button class="text-left w-full font-medium" x-on:click="editing = true" x-show="!editing">
                 {{ $column->title }}

@@ -20,18 +20,20 @@ class Card extends Component
     public function mount($card)
     {
         $this->card = $card;
-        $this->is_card_done = $card->is_done;
+        $this->is_card_done = (bool) $card->is_done;
     }
 
 
     public function toggleTask($cardId)
     {
         $card = ModelsCard::findOrFail($cardId);
-        $card->is_done = !$card->is_done;
+        $this->authorize('updateCard', $card);
+
+        $card->is_done = ! $card->is_done;
         $card->save();
 
-
-        $this->is_card_done = $card->is_done;
+        $this->card = $card;
+        $this->is_card_done = (bool) $card->is_done;
     }
 
 

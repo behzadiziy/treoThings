@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum BoardStatus: string
+enum BoardStatus: int
 {
     case ARCHIVED = 1;
 }
