@@ -134,7 +134,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## 📞 Contact
 For any questions or feedback, feel free to contact me:
-- **Email**: eizi.behzad@gmail.com
+- **Email**: behzadeizi@gmail.com 
 
 ---
 
